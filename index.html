@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="FocusFlow personal productivity manager">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>FocusFlow — Productivity Manager</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2b;--panel2:#182338;--line:#26344b;--text:#edf2fa;--muted:#91a0b8;--blue:#6d9eff;--green:#43d6a0;--orange:#ffbd69;--red:#ff7788;--shadow:0 14px 40px #0003}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#172744 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.sidebar{padding:26px 17px;border-right:1px solid var(--line);background:#0d1525e8;display:flex;flex-direction:column;gap:26px}.brand{display:flex;align-items:center;gap:11px;padding:0 9px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#77a6ff,#7a6cf4);display:grid;place-items:center;font-weight:900;color:#071225;font-size:19px}.brand strong{font-size:18px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px}.nav-label{color:#71819b;text-transform:uppercase;font-size:10px;letter-spacing:1.5px;padding:0 11px;margin-bottom:7px}.nav button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:transparent;color:var(--muted);padding:11px 12px;border-radius:10px;margin:3px 0}.nav button.active,.nav button:hover{background:#1b2a43;color:var(--text)}.nav .ico{width:20px;text-align:center;font-size:17px}.side-note{margin-top:auto;background:#15233a;border:1px solid var(--line);border-radius:13px;padding:14px;color:var(--muted);font-size:12px}.side-note b{display:block;color:var(--text);margin-bottom:4px}
+main{padding:30px clamp(18px,4vw,52px);max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}.eyebrow{color:var(--blue);font-size:11px;text-transform:uppercase;letter-spacing:1.6px;font-weight:700}.page-title{font-size:28px;letter-spacing:-.7px;margin:3px 0}.sub{color:var(--muted);font-size:13px}.top-actions{display:flex;gap:9px;align-items:center}.date-pill,.btn,.select,.field{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:10px 13px}.btn{font-weight:650;transition:.15s}.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}.btn.primary{background:var(--blue);color:#071326;border-color:var(--blue)}.btn.ghost{background:transparent}.btn.danger{color:var(--red)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.card,.panel{background:linear-gradient(145deg,#151f32,#111a2a);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.card{padding:17px 18px;min-height:116px}.card-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.card-icon{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#223653;color:var(--blue);font-size:16px}.metric{font-size:29px;font-weight:750;letter-spacing:-1px;margin-top:8px}.metric-note{font-size:11px;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:16px}.panel{padding:20px;margin-bottom:16px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.panel h2{font-size:16px;margin:0}.panel p.hint{font-size:12px;color:var(--muted);margin:3px 0 0}.progress-wrap{height:9px;border-radius:20px;background:#26344a;overflow:hidden;margin:13px 0 8px}.progress-fill{height:100%;background:linear-gradient(90deg,#6d9eff,#43d6a0);border-radius:20px;transition:width .25s}.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.task-list{display:flex;flex-direction:column;gap:8px}.task{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid #26344b;background:#141f31;border-radius:12px}.task:hover{border-color:#435b7b}.task input[type=checkbox]{appearance:none;width:19px;height:19px;border:1.5px solid #60728d;border-radius:6px;flex:none;cursor:pointer;position:relative}.task input:checked{background:var(--green);border-color:var(--green)}.task input:checked:after{content:'✓';position:absolute;color:#071a16;font-weight:900;left:3px;top:-1px}.task-info{min-width:0;flex:1}.task-name{font-size:13px;font-weight:650;overflow-wrap:anywhere}.task.done .task-name{text-decoration:line-through;color:#7f91aa}.task-meta{font-size:10px;color:var(--muted);margin-top:2px}.tag{display:inline-block;padding:3px 7px;border-radius:20px;background:#21334e;color:#a9c5ef;font-size:10px;margin-left:5px}.task-actions{display:flex;gap:4px}.icon-btn{background:transparent;color:var(--muted);padding:5px 7px;border-radius:7px}.icon-btn:hover{background:#263750;color:var(--text)}.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed #35445c;border-radius:12px}.add-row{display:flex;gap:8px;margin-top:13px}.add-row input{flex:1;min-width:0}.field{width:100%;outline:none}.field:focus,.select:focus{border-color:var(--blue)}.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini{padding:13px;background:#17243a;border:1px solid #293a53;border-radius:12px}.mini span{display:block;color:var(--muted);font-size:11px}.mini b{font-size:21px}.bar-list{display:flex;flex-direction:column;gap:13px}.bar-row{display:grid;grid-template-columns:100px 1fr 38px;gap:9px;align-items:center;font-size:11px}.bar-track{height:7px;background:#26344a;border-radius:20px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#6d9eff,#43d6a0);border-radius:20px}.section{display:none}.section.active{display:block}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.toolbar .field,.toolbar .select{width:auto;min-width:150px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}td{color:#dce5f3}.muted{color:var(--muted)}.form-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:9px}.form-grid .wide{grid-column:span 3}.modal-back{position:fixed;inset:0;background:#030712bb;display:none;place-items:center;padding:15px;z-index:10}.modal-back.show{display:grid}.modal{width:min(500px,100%);background:#131e30;border:1px solid #34445c;border-radius:17px;padding:22px;box-shadow:0 25px 80px #0009}.modal h2{margin:0 0 16px;font-size:19px}.modal label{display:block;font-size:11px;color:var(--muted);margin:10px 0 5px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.toast{position:fixed;bottom:22px;right:22px;background:#1b2d43;border:1px solid #3c5676;color:var(--text);padding:11px 16px;border-radius:10px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:20}.toast.show{opacity:1;transform:translateY(0)}.small{font-size:11px}.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.day-cell{background:#17243a;border:1px solid var(--line);border-radius:10px;padding:10px 5px;text-align:center}.day-cell span{display:block;color:var(--muted);font-size:10px}.day-cell b{display:block;font-size:15px;margin:4px 0}.day-cell i{display:block;height:4px;background:#2b3c56;border-radius:10px;overflow:hidden}.day-cell i em{display:block;height:100%;background:var(--green)}.footer{color:#71819b;font-size:10px;text-align:center;padding:15px}
+@media(max-width:950px){.app{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:13px 16px;gap:12px}.brand{padding:0}.nav{display:flex;overflow:auto;gap:4px}.nav-label,.side-note{display:none}.nav button{white-space:nowrap;width:auto;margin:0;padding:9px 11px}.layout{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}main{padding-top:20px}}
+@media(max-width:520px){.topbar{align-items:flex-start;flex-direction:column}.top-actions{width:100%;justify-content:space-between}.cards{gap:9px}.card{padding:13px;min-height:100px}.metric{font-size:24px}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.week-grid{gap:4px}.day-cell{padding:8px 2px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">F</div><div><strong>FocusFlow</strong><small>PERSONAL PRODUCTIVITY</small></div></div>
+  <div><div class="nav-label">Workspace</div><nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</button>
+    <button data-page="tasks"><span class="ico">☑</span>All Tasks</button>
+    <button data-page="routines"><span class="ico">↻</span>Daily Routines</button>
+    <button data-page="analytics"><span class="ico">▥</span>Analytics</button>
+    <button data-page="settings"><span class="ico">⚙</span>Settings & Backup</button>
+  </nav></div>
+  <div class="side-note"><b>Small steps, every day.</b>Your progress is saved automatically in this browser. Export a backup regularly.</div>
+</aside>
+<main>
+  <section id="dashboard" class="section active">
+    <div class="topbar"><div><div class="eyebrow">YOUR WORKSPACE</div><h1 class="page-title">Good day. Let's make progress.</h1><div class="sub" id="todayLabel"></div></div><div class="top-actions"><span class="date-pill" id="datePill"></span><button class="btn primary" onclick="openTaskModal()">＋ Add task</button></div></div>
+    <div class="cards">
+      <div class="card"><div class="card-top"><span>Completion today</span><span class="card-icon">◉</span></div><div class="metric" id="completionMetric">0%</div><div class="metric-note" id="completionNote">Keep moving forward</div></div>
+      <div class="card"><div class="card-top"><span>Completed</span><span class="card-icon">✓</span></div><div class="metric" id="completedMetric">0</div><div class="metric-note" id="completedNote">Tasks finished today</div></div>
+      <div class="card"><div class="card-top"><span>Still open</span><span class="card-icon">◷</span></div><div class="metric" id="pendingMetric">0</div><div class="metric-note">Tasks waiting for you</div></div>
+      <div class="card"><div class="card-top"><span>Yesterday</span><span class="card-icon">↗</span></div><div class="metric" id="yesterdayMetric">—</div><div class="metric-note" id="yesterdayNote">Completion rate</div></div>
+    </div>
+    <div class="layout">
+      <div>
+        <div class="panel"><div class="panel-head"><div><h2>Today's tasks</h2><p class="hint">Tick a task when it's done. Your progress updates instantly.</p></div><span class="tag" id="taskCountTag">0 tasks</span></div><div class="progress-wrap"><div class="progress-fill" id="progressFill" style="width:0%"></div></div><div class="progress-meta"><span id="progressText">0 of 0 completed</span><b id="progressPercent">0%</b></div><div style="height:15px"></div><div class="task-list" id="todayTasks"></div><div class="add-row"><input id="quickTask" class="field" placeholder="Add a task for today…" maxlength="100"><button class="btn primary" onclick="quickAdd()">Add</button></div></div>
+        <div class="panel"><div class="panel-head"><div><h2>This week</h2><p class="hint">A quick look at your daily completion rate</p></div><button class="btn ghost small" onclick="showPage('analytics')">Full analytics ↗</button></div><div class="week-grid" id="weekGrid"></div></div>
+      </div>
+      <div>
+        <div class="panel"><div class="panel-head"><div><h2>Today vs yesterday</h2><p class="hint">Completion rate comparison</p></div></div><div class="mini-stats"><div class="mini"><span>Today</span><b id="compareToday">0%</b></div><div class="mini"><span>Yesterday</span><b id="compareYesterday">—</b></div></div><div class="progress-wrap"><div class="progress-fill" id="compareBar" style="width:0%"></div></div><div class="sub" id="compareMessage">Your daily trend will appear here.</div></div>
+        <div class="panel"><div class="panel-head"><div><h2>Category snapshot</h2><p class="hint">Today's completed tasks by category</p></div></div><div class="bar-list" id="categorySnapshot"></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="tasks" class="section">
+    <div class="topbar"><div><div class="eyebrow">TASK ORGANIZER</div><h1 class="page-title">All tasks</h1><div class="sub">Manage today's tasks and see what has rolled over.</div></div><button class="btn primary" onclick="openTaskModal()">＋ Add task</button></div>
+    <div class="panel"><div class="toolbar"><input id="taskSearch" class="field" placeholder="Search tasks…" oninput="renderAllTasks()"><select id="taskFilter" class="select" onchange="renderAllTasks()"><option value="all">All statuses</option><option value="open">Open</option><option value="done">Completed</option></select><select id="categoryFilter" class="select" onchange="renderAllTasks()"><option value="all">All categories</option></select></div><div style="height:15px"></div><div class="task-list" id="allTasksList"></div></div>
+  </section>
+  <section id="routines" class="section">
+    <div class="topbar"><div><div class="eyebrow">BUILD CONSISTENCY</div><h1 class="page-title">Daily routines</h1><div class="sub">Create a routine once. A fresh task appears automatically each day.</div></div><button class="btn primary" onclick="openRoutineModal()">＋ Add routine</button></div>
+    <div class="panel"><div class="panel-head"><div><h2>Your recurring tasks</h2><p class="hint">These tasks are added to each new day. Previous unfinished routine instances stay in that day's history.</p></div><span class="tag" id="routineCount">0 routines</span></div><div class="task-list" id="routineList"></div></div>
+    <div class="panel"><h2>How recurring tasks work</h2><p class="sub">A routine such as “Study for 1 hour” creates a separate daily occurrence. Completing today's occurrence does not complete tomorrow's. This keeps your daily history accurate.</p></div>
+  </section>
+  <section id="analytics" class="section">
+    <div class="topbar"><div><div class="eyebrow">MEASURE YOUR PROGRESS</div><h1 class="page-title">Productivity analytics</h1><div class="sub">Compare completion rates across different timeframes.</div></div><select id="analyticsRange" class="select" onchange="renderAnalytics()"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></div>
+    <div class="cards">
+      <div class="card"><div class="card-top"><span>Today</span><span class="card-icon">◉</span></div><div class="metric" id="aToday">0%</div><div class="metric-note">Today's completion</div></div>
+      <div class="card"><div class="card-top"><span>Yesterday</span><span class="card-icon">↶</span></div><div class="metric" id="aYesterday">—</div><div class="metric-note">Previous day's completion</div></div>
+      <div class="card"><div class="card-top"><span>This week</span><span class="card-icon">▦</span></div><div class="metric" id="aWeek">—</div><div class="metric-note">Average daily completion</div></div>
+      <div class="card"><div class="card-top"><span>This month</span><span class="card-icon">▤</span></div><div class="metric" id="aMonth">—</div><div class="metric-note">Average daily completion</div></div>
+    </div>
+    <div class="panel"><div class="panel-head"><div><h2>Daily completion trend</h2><p class="hint">Each bar represents one day's completion percentage.</p></div></div><div class="bar-list" id="trendChart"></div></div>
+    <div class="panel"><div class="panel-head"><div><h2>Category performance</h2><p class="hint">Completed tasks divided by assigned tasks in the selected period.</p></div></div><div class="bar-list" id="categoryAnalytics"></div></div>
+    <div class="panel"><h2>Period summary</h2><div class="table-wrap"><table><thead><tr><th>Period</th><th>Tasks</th><th>Completed</th><th>Completion</th></tr></thead><tbody id="periodTable"></tbody></table></div></div>
+  </section>
+  <section id="settings" class="section">
+    <div class="topbar"><div><div class="eyebrow">YOUR DATA</div><h1 class="page-title">Settings & backup</h1><div class="sub">Your tasks are stored in this browser on this device.</div></div></div>
+    <div class="panel"><h2>Backup your data</h2><p class="sub">Export a JSON backup regularly, especially before clearing browser data or changing computers.</p><div class="toolbar" style="margin-top:15px"><button class="btn primary" onclick="exportData()">↓ Export backup</button><label class="btn ghost" for="importFile">↑ Import backup</label><input id="importFile" type="file" accept="application/json,.json" hidden onchange="importData(event)"></div></div>
+    <div class="panel"><h2>Storage information</h2><p class="sub" id="storageInfo">Checking local storage…</p><p class="sub">FocusFlow does not send your task data to a server. Data remains in this browser's local storage.</p></div>
+    <div class="panel"><h2>Reset application</h2><p class="sub">This permanently clears tasks, routines and history in this browser. Export a backup first if you might need the data.</p><button class="btn danger" style="margin-top:12px" onclick="resetData()">Reset all data</button></div>
+  </section>
+  <div class="footer">FOCUSFLOW · Make progress visible · Your data stays on this device</div>
+</main>
+</div>
+<div class="modal-back" id="taskModal"><div class="modal"><h2 id="taskModalTitle">Add a task</h2><label>Task name</label><input id="taskName" class="field" maxlength="100" placeholder="e.g. Finish accountancy chapter"><div class="form-grid"><div><label>Category</label><select id="taskCategory" class="field"></select></div><div><label>Due date</label><input id="taskDate" class="field" type="date"></div><div><label>Type</label><select id="taskType" class="field"><option value="once">One-time task</option><option value="routine">Daily routine</option></select></div></div><div class="sub" style="margin-top:9px">Unfinished one-time tasks automatically move to the next day. Routines create a fresh occurrence every day.</div><div class="modal-actions"><button class="btn ghost" onclick="closeModal('taskModal')">Cancel</button><button class="btn primary" onclick="saveTask()">Save task</button></div></div></div>
+<div class="modal-back" id="routineModal"><div class="modal"><h2 id="routineModalTitle">Add daily routine</h2><label>Routine name</label><input id="routineName" class="field" maxlength="100" placeholder="e.g. Read for 20 minutes"><label>Category</label><select id="routineCategory" class="field"></select><div class="modal-actions"><button class="btn ghost" onclick="closeModal('routineModal')">Cancel</button><button class="btn primary" onclick="saveRoutine()">Save routine</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='focusflow_data_v1';
+const CATEGORIES=['Study','Graphic Design / Photoshop','Personal','Business / Earning','Health / Fitness','Learning New Skills','Other'];
+const todayKey=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const parseDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const keyOf=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addDays=(key,n)=>{const d=parseDate(key);d.setDate(d.getDate()+n);return keyOf(d)};
+const fmt=(key,opts={weekday:'short',day:'numeric',month:'short'})=>parseDate(key).toLocaleDateString('en-IN',opts);
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let data, editingTask=null, editingRoutine=null;
+function blank(){return {version:1,routines:[],tasks:[],lastOpened:null}}
+function load(){try{data=JSON.parse(localStorage.getItem(KEY))||blank();if(!Array.isArray(data.tasks)||!Array.isArray(data.routines))data=blank()}catch(e){data=blank()} }
+function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function ensureDay(day){
+  // Create today's occurrence for every active routine, once per routine/day.
+  data.routines.filter(r=>r.active!==false).forEach(r=>{
+    if(!data.tasks.some(t=>t.routineId===r.id&&t.date===day)){
+      data.tasks.push({id:uid(),name:r.name,category:r.category,date:day,done:false,routineId:r.id,createdAt:Date.now(),carried:false});
+    }
+  });
+  // Carry incomplete one-time tasks forward one calendar day at a time.
+  // Keep the original day instance in history; create a linked next-day instance.
+  const yesterday=addDays(day,-1);
+  data.tasks.filter(t=>t.date===yesterday&&!t.done&&!t.routineId&&!t.carriedForward).forEach(t=>{
+    if(!data.tasks.some(x=>x.parentTaskId===t.id&&x.date===day)){
+      data.tasks.push({id:uid(),name:t.name,category:t.category,date:day,done:false,createdAt:Date.now(),carried:true,parentTaskId:t.id,carriedFrom:yesterday});
+      t.carriedForward=true;
+    }
+  });
+  // Also carry older still-open one-time tasks forward if app was not opened for multiple days.
+  const older=data.tasks.filter(t=>t.date<yesterday&&!t.done&&!t.routineId&&!t.carriedForward);
+  older.forEach(t=>{
+    if(!data.tasks.some(x=>x.parentTaskId===t.id&&x.date===day)){
+      data.tasks.push({id:uid(),name:t.name,category:t.category,date:day,done:false,createdAt:Date.now(),carried:true,parentTaskId:t.id,carriedFrom:t.date});
+      t.carriedForward=true;
+    }
+  });
+  data.lastOpened=day;save();
+}
+function dayTasks(day){return data.tasks.filter(t=>t.date===day)}
+function stats(day){const a=dayTasks(day),done=a.filter(t=>t.done).length;return {total:a.length,done,pct:a.length?Math.round(done/a.length*100):0,open:a.length-done}}
+function avgDays(days){const valid=days.map(stats).filter(s=>s.total>0);return valid.length?Math.round(valid.reduce((n,s)=>n+s.pct,0)/valid.length):null}
+function weekKeys(end=todayKey()){return Array.from({length:7},(_,i)=>addDays(end,i-6))}
+function monthKeys(end=todayKey()){const d=parseDate(end),first=new Date(d.getFullYear(),d.getMonth(),1);return Array.from({length:d.getDate()},(_,i)=>keyOf(new Date(first.getFullYear(),first.getMonth(),i+1)))}
+function categoryStats(days){return CATEGORIES.map(c=>{const a=data.tasks.filter(t=>days.includes(t.date)&&t.category===c),done=a.filter(t=>t.done).length;return {name:c,total:a.length,done,pct:a.length?Math.round(done/a.length*100):0}}).filter(x=>x.total)}
+function categoryOptions(){return CATEGORIES.map(c=>`<option>${esc(c)}</option>`).join('')}
+function initSelects(){['taskCategory','routineCategory','categoryFilter'].forEach(id=>{const el=document.getElementById(id);if(id==='categoryFilter')el.innerHTML='<option value="all">All categories</option>'+categoryOptions();else el.innerHTML=categoryOptions()})}
+function render(){
+  const day=todayKey(),d=parseDate(day),s=stats(day),y=stats(addDays(day,-1));
+  document.getElementById('todayLabel').textContent=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('datePill').textContent=d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  document.getElementById('completionMetric').textContent=s.pct+'%';document.getElementById('completionNote').textContent=s.total?'Daily completion rate':'Add your first task to begin';
+  document.getElementById('completedMetric').textContent=s.done;document.getElementById('completedNote').textContent=`out of ${s.total} assigned`;
+  document.getElementById('pendingMetric').textContent=s.open;document.getElementById('yesterdayMetric').textContent=y.total?y.pct+'%':'—';document.getElementById('yesterdayNote').textContent=y.total?`${y.done}/${y.total} tasks completed`:'No tasks recorded';
+  document.getElementById('progressFill').style.width=s.pct+'%';document.getElementById('progressText').textContent=`${s.done} of ${s.total} completed`;document.getElementById('progressPercent').textContent=s.pct+'%';document.getElementById('taskCountTag').textContent=`${s.total} tasks`;
+  document.getElementById('compareToday').textContent=s.pct+'%';document.getElementById('compareYesterday').textContent=y.total?y.pct+'%':'—';document.getElementById('compareBar').style.width=s.pct+'%';
+  document.getElementById('compareMessage').textContent=!y.total?'Complete tasks on another day to see a comparison.':s.pct>y.pct?`You're ${s.pct-y.pct} percentage points ahead of yesterday.`:s.pct<y.pct?`You're ${y.pct-s.pct} percentage points below yesterday.`:"You\'re matching yesterday so far.";
+  renderToday();renderWeek();renderCategorySnapshot();renderAllTasks();renderRoutines();renderAnalytics();document.getElementById('storageInfo').textContent=`${data.tasks.length} task records · ${data.routines.length} routines · Stored in this browser`;
+}
+function taskHTML(t){return `<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} aria-label="Mark ${esc(t.name)} complete" onchange="toggleTask('${t.id}',this.checked)"><div class="task-info"><div class="task-name">${esc(t.name)} ${t.carried?'<span class="tag">Carried over</span>':''}</div><div class="task-meta">${esc(t.category)} · ${t.routineId?'Daily routine':'One-time'}${t.carriedFrom?' · From '+fmt(t.carriedFrom):''}</div></div><div class="task-actions"><button class="icon-btn" title="Edit" onclick="editTask('${t.id}')">✎</button><button class="icon-btn" title="Delete" onclick="deleteTask('${t.id}')">×</button></div></div>`}
+function renderToday(){const a=dayTasks(todayKey()).sort((x,y)=>Number(x.done)-Number(y.done));document.getElementById('todayTasks').innerHTML=a.length?a.map(taskHTML).join(''):'<div class="empty">No tasks yet. Add a task or create a daily routine to get started.</div>'}
+function renderWeek(){const keys=weekKeys();document.getElementById('weekGrid').innerHTML=keys.map(k=>{const s=stats(k);return `<div class="day-cell"><span>${fmt(k,{weekday:'short'})}</span><b>${s.total?s.pct+'%':'—'}</b><i><em style="width:${s.pct}%"></em></i></div>`}).join('')}
+function renderCategorySnapshot(){const arr=categoryStats([todayKey()]);document.getElementById('categorySnapshot').innerHTML=arr.length?arr.map(x=>`<div><div class="bar-row"><span>${esc(x.name)}</span><div class="bar-track"><div class="bar" style="width:${x.pct}%"></div></div><b>${x.done}/${x.total}</b></div></div>`).join(''):'<div class="empty">Category stats appear when you add tasks.</div>'}
+function renderAllTasks(){const q=(document.getElementById('taskSearch')?.value||'').toLowerCase(),f=document.getElementById('taskFilter')?.value||'all',c=document.getElementById('categoryFilter')?.value||'all';let a=dayTasks(todayKey()).filter(t=>(!q||t.name.toLowerCase().includes(q))&&(f==='all'||(f==='done'?t.done:!t.done))&&(c==='all'||t.category===c));document.getElementById('allTasksList').innerHTML=a.length?a.map(taskHTML).join(''):'<div class="empty">No matching tasks for today.</div>'}
+function renderRoutines(){const a=data.routines.filter(r=>r.active!==false);document.getElementById('routineCount').textContent=`${a.length} routines`;document.getElementById('routineList').innerHTML=a.length?a.map(r=>`<div class="task"><div class="task-info"><div class="task-name">${esc(r.name)}</div><div class="task-meta">${esc(r.category)} · Repeats every day</div></div><div class="task-actions"><button class="icon-btn" onclick="editRoutine('${r.id}')">✎</button><button class="icon-btn" onclick="removeRoutine('${r.id}')">×</button></div></div>`).join(''):'<div class="empty">No routines yet. Add the tasks you want to see every day.</div>'}
+function renderAnalytics(){
+ const day=todayKey(),y=addDays(day,-1),week=weekKeys(),month=monthKeys(),range=Number(document.getElementById('analyticsRange')?.value||30),keys=Array.from({length:range},(_,i)=>addDays(day,i-range+1));
+ document.getElementById('aToday').textContent=stats(day).pct+'%';document.getElementById('aYesterday').textContent=stats(y).total?stats(y).pct+'%':'—';document.getElementById('aWeek').textContent=avgDays(week)===null?'—':avgDays(week)+'%';document.getElementById('aMonth').textContent=avgDays(month)===null?'—':avgDays(month)+'%';
+ const chart=keys.slice(-Math.min(range,30));document.getElementById('trendChart').innerHTML=chart.map(k=>{const s=stats(k);return `<div class="bar-row"><span>${fmt(k,{day:'numeric',month:'short'})}</span><div class="bar-track"><div class="bar" style="width:${s.pct}%"></div></div><b>${s.total?s.pct+'%':'—'}</b></div>`}).join('');
+ const cats=categoryStats(keys);document.getElementById('categoryAnalytics').innerHTML=cats.length?cats.map(x=>`<div class="bar-row"><span>${esc(x.name)}</span><div class="bar-track"><div class="bar" style="width:${x.pct}%"></div></div><b>${x.pct}%</b></div>`).join(''):'<div class="empty">No task history in this period yet.</div>';
+ const periods=[['Today',[day]],['Yesterday',[y]],['This week',week],['This month',month],['Selected range',keys]];
+ document.getElementById('periodTable').innerHTML=periods.map(([name,ds])=>{const a=data.tasks.filter(t=>ds.includes(t.date)),done=a.filter(t=>t.done).length,pct=a.length?Math.round(done/a.length*100):null;return `<tr><td>${name}</td><td>${a.length}</td><td>${done}</td><td>${pct===null?'—':pct+'%'}</td></tr>`}).join('');
+}
+function toggleTask(id,checked){const t=data.tasks.find(x=>x.id===id);if(!t)return;t.done=checked;t.completedAt=checked?Date.now():null;save();render();toast(checked?'Task completed':'Task marked incomplete')}
+function quickAdd(){const el=document.getElementById('quickTask'),name=el.value.trim();if(!name){el.focus();return}data.tasks.push({id:uid(),name,category:'Other',date:todayKey(),done:false,createdAt:Date.now()});save();el.value='';render();toast('Task added')}
+function openTaskModal(id=null){editingTask=id;const t=id?data.tasks.find(x=>x.id===id):null;document.getElementById('taskModalTitle').textContent=t?'Edit task':'Add a task';document.getElementById('taskName').value=t?.name||'';document.getElementById('taskCategory').value=t?.category||'Study';document.getElementById('taskDate').value=t?.date||todayKey();document.getElementById('taskType').value=t?.routineId?'routine':'once';document.getElementById('taskType').disabled=!!t?.routineId;document.getElementById('taskModal').classList.add('show');document.getElementById('taskName').focus()}
+function editTask(id){openTaskModal(id)}
+function saveTask(){const name=document.getElementById('taskName').value.trim(),category=document.getElementById('taskCategory').value,date=document.getElementById('taskDate').value,type=document.getElementById('taskType').value;if(!name||!date){toast('Please enter a task name and date');return}if(editingTask){const t=data.tasks.find(x=>x.id===editingTask);if(t){t.name=name;t.category=category;t.date=date}}else if(type==='routine'){data.routines.push({id:uid(),name,category,active:true});ensureDay(todayKey())}else{data.tasks.push({id:uid(),name,category,date,done:false,createdAt:Date.now()})}save();closeModal('taskModal');render();toast(editingTask?'Task updated':'Task saved')}
+function deleteTask(id){if(!confirm('Delete this task?'))return;data.tasks=data.tasks.filter(t=>t.id!==id);save();render();toast('Task deleted')}
+function openRoutineModal(id=null){editingRoutine=id;const r=id?data.routines.find(x=>x.id===id):null;document.getElementById('routineModalTitle').textContent=r?'Edit routine':'Add daily routine';document.getElementById('routineName').value=r?.name||'';document.getElementById('routineCategory').value=r?.category||'Study';document.getElementById('routineModal').classList.add('show')}
+function editRoutine(id){openRoutineModal(id)}
+function saveRoutine(){const name=document.getElementById('routineName').value.trim(),category=document.getElementById('routineCategory').value;if(!name){toast('Enter a routine name');return}if(editingRoutine){const r=data.routines.find(x=>x.id===editingRoutine);if(r){r.name=name;r.category=category;data.tasks.filter(t=>t.routineId===r.id&&t.date===todayKey()).forEach(t=>{t.name=name;t.category=category})}}else{data.routines.push({id:uid(),name,category,active:true});ensureDay(todayKey())}save();closeModal('routineModal');render();toast(editingRoutine?'Routine updated':'Daily routine created')}
+function removeRoutine(id){if(!confirm('Stop this routine? Existing task history will be kept.'))return;const r=data.routines.find(x=>x.id===id);if(r)r.active=false;save();render();toast('Routine stopped')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function showPage(page){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));if(page==='analytics')renderAnalytics();window.scrollTo({top:0,behavior:'smooth'})}
+function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`focusflow-backup-${todayKey()}.json`;a.click();URL.revokeObjectURL(url);toast('Backup exported')}
+function importData(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!Array.isArray(d.tasks)||!Array.isArray(d.routines))throw Error('Invalid backup');if(!confirm('Importing replaces the current FocusFlow data. Continue?'))return;data=d;save();ensureDay(todayKey());render();toast('Backup imported successfully')}catch(err){alert('Could not import this file. Please choose a valid FocusFlow JSON backup.')}e.target.value=''};reader.readAsText(file)}
+function resetData(){if(!confirm('This will permanently delete all FocusFlow tasks, routines and history from this browser. Continue?'))return;if(!confirm('Final confirmation: have you exported a backup if needed?'))return;data=blank();save();ensureDay(todayKey());render();toast('App data reset')}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('quickTask').addEventListener('keydown',e=>{if(e.key==='Enter')quickAdd()});
+document.querySelectorAll('.modal-back').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+load();initSelects();ensureDay(todayKey());render();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(err => console.error("Service worker registration failed:", err));
+  });
+}
+</script>
+</body>
+</html>
